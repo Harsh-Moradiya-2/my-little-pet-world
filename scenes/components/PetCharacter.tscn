@@ -1,0 +1,109 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/components/PetCharacter.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pets/puppy_tail.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pets/puppy_body.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pets/puppy_head.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/thought_bubble.svg" id="5"]
+
+[node name="PetCharacter" type="Node2D"]
+script = ExtResource("1")
+
+[node name="BodyGroup" type="Node2D" parent="."]
+
+[node name="Tail" type="Sprite2D" parent="BodyGroup"]
+position = Vector2(72, 54)
+texture = ExtResource("2")
+
+[node name="Body" type="Sprite2D" parent="BodyGroup"]
+position = Vector2(0, 26)
+texture = ExtResource("3")
+
+[node name="CollarSlot" type="Sprite2D" parent="BodyGroup"]
+visible = false
+position = Vector2(0, 58)
+
+[node name="HeadGroup" type="Node2D" parent="BodyGroup"]
+position = Vector2(0, -10)
+
+[node name="EarL" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+position = Vector2(-62, -26)
+
+[node name="EarR" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+position = Vector2(62, -26)
+
+[node name="Head" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+texture = ExtResource("4")
+
+[node name="Eyes" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+
+[node name="Mouth" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+
+[node name="GlassesSlot" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+visible = false
+position = Vector2(0, -8)
+
+[node name="HatSlot" type="Sprite2D" parent="BodyGroup/HeadGroup"]
+visible = false
+position = Vector2(0, -76)
+
+[node name="DirtOverlay" type="Node2D" parent="BodyGroup"]
+visible = false
+
+[node name="Spot1" type="ColorRect" parent="BodyGroup/DirtOverlay"]
+offset_left = -38.0
+offset_top = 42.0
+offset_right = -14.0
+offset_bottom = 60.0
+rotation = 0.25
+color = Color(0.55, 0.43, 0.38, 0.65)
+
+[node name="Spot2" type="ColorRect" parent="BodyGroup/DirtOverlay"]
+offset_left = 18.0
+offset_top = -12.0
+offset_right = 44.0
+offset_bottom = 6.0
+rotation = -0.3
+color = Color(0.55, 0.43, 0.38, 0.65)
+
+[node name="Spot3" type="ColorRect" parent="BodyGroup/DirtOverlay"]
+offset_left = -14.0
+offset_top = 78.0
+offset_right = 14.0
+offset_bottom = 96.0
+color = Color(0.55, 0.43, 0.38, 0.65)
+
+[node name="ThoughtBubble" type="Node2D" parent="."]
+visible = false
+position = Vector2(118, -152)
+
+[node name="BubbleBg" type="Sprite2D" parent="ThoughtBubble"]
+texture = ExtResource("5")
+
+[node name="ThoughtIcon" type="Sprite2D" parent="ThoughtBubble"]
+position = Vector2(6, -14)
+scale = Vector2(0.55, 0.55)
+
+[node name="StatusLabel" type="Label" parent="."]
+visible = false
+offset_left = -140.0
+offset_top = -175.0
+offset_right = 140.0
+offset_bottom = -135.0
+theme_override_colors/font_color = Color(0.29, 0.21, 0.28, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Happy!"
+horizontal_alignment = 1
+
+[node name="TapButton" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = -100.0
+offset_top = -120.0
+offset_right = 100.0
+offset_bottom = 120.0
+focus_mode = 0
+flat = true
+
+[connection signal="pressed" from="TapButton" to="." method="_on_tap_button_pressed"]

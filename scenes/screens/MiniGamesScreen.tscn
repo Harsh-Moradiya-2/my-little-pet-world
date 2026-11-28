@@ -1,0 +1,200 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/MiniGamesScreen.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/themes/pastel_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/components/CoinHUD.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/accessories/toy_ball.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/obstacle_fence.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/foods/food_apple.svg" id="6"]
+
+[node name="MiniGamesScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.89, 0.94, 1, 1)
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TopBar" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Layout/VBox/TopBar"]
+custom_minimum_size = Vector2(140, 58)
+layout_mode = 2
+text = "Back Home"
+
+[node name="Title" type="Label" parent="Layout/VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 38
+text = "Fun Mini-Games!"
+horizontal_alignment = 1
+
+[node name="CoinHUD" parent="Layout/VBox/TopBar" instance=ExtResource("3")]
+layout_mode = 2
+
+[node name="Subtitle" type="Label" parent="Layout/VBox"]
+layout_mode = 2
+text = "Play mini-games with your pet to earn coins for the Pet Shop!"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BallCard" type="PanelContainer" parent="Layout/VBox/CardsRow"]
+custom_minimum_size = Vector2(350, 380)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Layout/VBox/CardsRow/BallCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Layout/VBox/CardsRow/BallCard/VBox"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Layout/VBox/CardsRow/BallCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Ball Catch"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Layout/VBox/CardsRow/BallCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Catch bouncy balls and golden stars! Dodge mud clumps."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BestLabel" type="Label" parent="Layout/VBox/CardsRow/BallCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.42, 0.55, 1)
+text = "Best Score: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Layout/VBox/CardsRow/BallCard/VBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Play Ball Catch!"
+
+[node name="JumpCard" type="PanelContainer" parent="Layout/VBox/CardsRow"]
+custom_minimum_size = Vector2(350, 380)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Layout/VBox/CardsRow/JumpCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Layout/VBox/CardsRow/JumpCard/VBox"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Layout/VBox/CardsRow/JumpCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Jump Challenge"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Layout/VBox/CardsRow/JumpCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Tap to leap over garden fences and collect shining stars!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BestLabel" type="Label" parent="Layout/VBox/CardsRow/JumpCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.42, 0.55, 1)
+text = "Best Score: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Layout/VBox/CardsRow/JumpCard/VBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Play Jump!"
+
+[node name="FoodCard" type="PanelContainer" parent="Layout/VBox/CardsRow"]
+custom_minimum_size = Vector2(350, 380)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Layout/VBox/CardsRow/FoodCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Layout/VBox/CardsRow/FoodCard/VBox"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Layout/VBox/CardsRow/FoodCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Food Catch"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Layout/VBox/CardsRow/FoodCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Catch healthy apples, carrots, berries, and milk!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BestLabel" type="Label" parent="Layout/VBox/CardsRow/FoodCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.42, 0.55, 1)
+text = "Best Score: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Layout/VBox/CardsRow/FoodCard/VBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Play Food Catch!"
+
+[connection signal="pressed" from="Layout/VBox/TopBar/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Layout/VBox/CardsRow/BallCard/VBox/PlayButton" to="." method="_on_play_ball_pressed"]
+[connection signal="pressed" from="Layout/VBox/CardsRow/JumpCard/VBox/PlayButton" to="." method="_on_play_jump_pressed"]
+[connection signal="pressed" from="Layout/VBox/CardsRow/FoodCard/VBox/PlayButton" to="." method="_on_play_food_pressed"]

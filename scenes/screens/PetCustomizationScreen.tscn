@@ -1,0 +1,130 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/PetCustomizationScreen.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/themes/pastel_theme.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/components/PetCharacter.tscn" id="3"]
+
+[node name="PetCustomizationScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.94, 0.91, 1, 1)
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopBar" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Layout/VBox/TopBar"]
+custom_minimum_size = Vector2(140, 58)
+layout_mode = 2
+text = "Back Home"
+
+[node name="Title" type="Label" parent="Layout/VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 36
+text = "Customize & Dress Up"
+horizontal_alignment = 1
+
+[node name="ShopButton" type="Button" parent="Layout/VBox/TopBar"]
+custom_minimum_size = Vector2(160, 58)
+layout_mode = 2
+text = "Visit Shop"
+
+[node name="ContentRow" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PreviewPanel" type="PanelContainer" parent="Layout/VBox/ContentRow"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="PreviewAnchor" type="Control" parent="Layout/VBox/ContentRow/PreviewPanel"]
+layout_mode = 2
+
+[node name="DecorPreview" type="TextureRect" parent="Layout/VBox/ContentRow/PreviewPanel/PreviewAnchor"]
+visible = false
+layout_mode = 0
+offset_left = 245.0
+offset_top = 80.0
+offset_right = 345.0
+offset_bottom = 200.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BedPreview" type="TextureRect" parent="Layout/VBox/ContentRow/PreviewPanel/PreviewAnchor"]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 340.0
+offset_right = 195.0
+offset_bottom = 445.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PetCharacter" parent="Layout/VBox/ContentRow/PreviewPanel/PreviewAnchor" instance=ExtResource("3")]
+position = Vector2(185, 250)
+scale = Vector2(1.05, 1.05)
+
+[node name="ItemsPanel" type="PanelContainer" parent="Layout/VBox/ContentRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Layout/VBox/ContentRow/ItemsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TabsRow" type="HBoxContainer" parent="Layout/VBox/ContentRow/ItemsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EmptyLabel" type="Label" parent="Layout/VBox/ContentRow/ItemsPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "No items unlocked in this category yet! Visit the Pet Shop!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/VBox/ContentRow/ItemsPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OwnedGrid" type="GridContainer" parent="Layout/VBox/ContentRow/ItemsPanel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 3
+
+[connection signal="pressed" from="Layout/VBox/TopBar/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Layout/VBox/TopBar/ShopButton" to="." method="_on_shop_button_pressed"]

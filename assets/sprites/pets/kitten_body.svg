@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+
+        <!-- Shadow -->
+        <ellipse cx="128" cy="228" rx="64" ry="14" fill="#000000" opacity="0.12"/>
+        <!-- Back feet -->
+        <ellipse cx="88" cy="210" rx="24" ry="16" fill="#E68AA0" stroke="#4A3548" stroke-width="6"/>
+        <ellipse cx="168" cy="210" rx="24" ry="16" fill="#E68AA0" stroke="#4A3548" stroke-width="6"/>
+        <!-- Torso -->
+        <path d="M68,162 Q66,105 128,105 Q190,105 188,162 Q188,214 128,214 Q68,214 68,162 Z"
+              fill="#FFB5C5" stroke="#4A3548" stroke-width="6"/>
+        <!-- Belly patch -->
+        <ellipse cx="128" cy="172" rx="36" ry="34" fill="#FFF4F7"/>
+        <!-- Front paws -->
+        <ellipse cx="96" cy="206" rx="18" ry="15" fill="#FFB5C5" stroke="#4A3548" stroke-width="6"/>
+        <ellipse cx="160" cy="206" rx="18" ry="15" fill="#FFB5C5" stroke="#4A3548" stroke-width="6"/>
+        <circle cx="92" cy="208" r="4" fill="#FFF4F7"/>
+        <circle cx="164" cy="208" r="4" fill="#FFF4F7"/>
+</svg>
